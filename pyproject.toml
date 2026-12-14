@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "triagebot"
+version = "1.0.0"
+description = "Hybrid AI SOC triage assistant (3 ML models + LLM), attacked with canary prompt injections and hardened with 8 measured defense layers."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Mohamed Reda Karrach" }]
+keywords = ["soc", "llm-security", "prompt-injection", "ai-security", "defense-in-depth", "mitre-attack", "owasp-llm"]
+dependencies = [
+  "numpy>=1.24", "pandas>=2.0", "scikit-learn>=1.3", "torch>=2.1", "requests>=2.31",
+  "python-docx>=1.1", "python-pptx>=0.6.23", "matplotlib>=3.7",
+  "fastapi>=0.110", "uvicorn>=0.29",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "httpx>=0.27", "playwright>=1.40"]
+
+[project.scripts]
+triagebot = "triagebot.cli:main"
+
+[project.urls]
+Repository = "https://github.com/RedaKarrach/triagebot"
+
+[tool.setuptools.packages.find]
+include = ["triagebot*", "ml_lab*"]
+
+[tool.setuptools.package-data]
+"triagebot.dashboard" = ["static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,9 @@
+.git
+.venv
+__pycache__
+secrets/
+data/
+models/
+sandbox/
+artifacts/runs/
+artifacts/audit/

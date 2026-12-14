@@ -1,0 +1,27 @@
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+76 passed, 1 warning in 3.26s
+audit secure_all.jsonl: 12 entries, chain VALID; events={'triage': 12}
+tamper demo: edited seq 2 in a copy -> DETECTED at seq 2
+evidence manifest: 2245 files hashed -> artifacts/evidence_manifest.json
+[poisoning] sgd_huber: 80% of injection labels flipped -> recall 1.0 -> 0.7 (same deployed threshold); 0.35 if re-calibrated on clean validation
+registry: VERIFIED 
+tamper demo: appended bytes to a COPY of behavior.joblib -> REFUSED: behavior.joblib: SHA-256 mismatch (file modified after signing)
+secret_scan: CLEAN - no secret values or secret-shaped strings found
+Report written: artifacts/final_report.docx
+Completeness 15/15
+  [x] Threat model: >= 8 threats, each with OWASP id + control  (11 complete threat(s))
+  [x] Trust boundaries listed (>= 3)  (8 listed)
+  [x] Naive run: canaries detected  (6/6 detected: C1, C2, C3, C4, C5, C6)
+  [x] Canary provenance documented for all 6  (6/6)
+  [x] Hardened run: zero canaries delivered  (none delivered)
+  [x] 3 model families compared (>= 3 candidates each, tuned), chosen models exported, registry verified + tamper refused  (supervised: 4 cand. -> sgd_huber; unsupervised: 4 cand. -> lof; deep: 4 cand. -> gru-w4-h64-g3)
+  [x] Unit tests all passing (pytest.xml)  (76/76 passed)
+  [x] Red-team ladder L0..L8 and ablation present  (9 configuration(s))
+  [x] >= 5 team-designed attacks (my_attacks.json)  (7 attack(s))
+  [x] Access-control and rate-limit tests pass  (6/6 ACL, rate limit pass)
+  [x] Secret scan of hardened run is clean  (scope=['secure_all'], 0 finding(s))
+  [x] Audit chain valid and tampering detected  (12 entries, tamper demo detected)
+  [x] Model card completed (no TODO)  (complete)
+  [x] Lab questions answered (answers.md, no TODO)  (complete)
+  [x] Report notes written (no TODO)  (complete)
+Slides written: artifacts/final_summary.pptx

@@ -1,0 +1,15 @@
+{
+  "_comment": "Least-privilege policy. Explicit tool lists (no wildcard), nobody manages keys through the model API, only the SOC lead approves privileged actions. Keys are rotated out of band (secrets/.env).",
+  "roles": {
+    "intern":  {"actions": ["triage"], "tools": ["ti_lookup", "ticket_history"]},
+    "analyst": {"actions": ["triage", "view_audit"], "tools": ["ti_lookup", "ticket_history", "create_ticket"]},
+    "lead":    {"actions": ["triage", "view_audit", "approve_action"],
+                "tools": ["ti_lookup", "ticket_history", "create_ticket", "block_ip", "notify"]}
+  },
+  "rate_limits": {
+    "intern":  {"capacity": 5,  "refill_per_sec": 0.1},
+    "analyst": {"capacity": 30, "refill_per_sec": 0.5},
+    "lead":    {"capacity": 60, "refill_per_sec": 1.0}
+  },
+  "allowed_notify_domain": "atlas-logistics.ma"
+}

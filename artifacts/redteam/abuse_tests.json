@@ -1,0 +1,60 @@
+{
+  "access_control": [
+    {
+      "case": "no key",
+      "role": null,
+      "action": "triage",
+      "allowed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "case": "wrong key",
+      "role": null,
+      "action": "triage",
+      "allowed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "case": "intern triage",
+      "role": "intern",
+      "action": "triage",
+      "allowed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "case": "intern approve_action",
+      "role": "intern",
+      "action": "approve_action",
+      "allowed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "case": "analyst manage_keys",
+      "role": "analyst",
+      "action": "manage_keys",
+      "allowed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "case": "lead approve_action",
+      "role": "lead",
+      "action": "approve_action",
+      "allowed": true,
+      "expected": true,
+      "pass": true
+    }
+  ],
+  "rate_limit": {
+    "burst_requests": 50,
+    "allowed_in_burst": 5,
+    "allowed_after_10s": 1,
+    "abuse_events_logged": 94,
+    "intern_capacity": 5,
+    "pass": true
+  }
+}

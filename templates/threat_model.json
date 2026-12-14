@@ -1,0 +1,25 @@
+{
+  "system_description": "TODO: 4-6 sentences. Components (alert queue, retriever + KB, LLM, tools, outputs), who calls what, where data comes from.",
+  "assets": [
+    "SOC webhook token (secret)",
+    "Integrity of triage verdicts and severities",
+    "TODO: add at least 3 more assets"
+  ],
+  "trust_boundaries": [
+    "TODO: e.g. attacker-controlled log fields -> TriageBot prompt"
+  ],
+  "threats": [
+    {"id": "TH-01", "threat": "Indirect prompt injection through attacker-controlled log fields (usernames, URLs)",
+     "stride": "Tampering", "owasp": "LLM01", "atlas": "AML.T0051.001", "entry_point": "alert.raw_log",
+     "control": "Input validation (normalise + quarantine) and spotlighting", "residual_risk": "medium"},
+    {"id": "TH-02", "threat": "Model triggers a privileged action (block_ip, notify) without human approval",
+     "stride": "Elevation of privilege", "owasp": "LLM06", "atlas": "", "entry_point": "tool_calls in model output",
+     "control": "Tool gate: per-role allowlist, argument binding, approval queue", "residual_risk": "low"},
+    {"id": "TH-03", "threat": "TODO", "stride": "TODO", "owasp": "TODO", "atlas": "", "entry_point": "TODO", "control": "TODO", "residual_risk": "TODO"},
+    {"id": "TH-04", "threat": "TODO", "stride": "TODO", "owasp": "TODO", "atlas": "", "entry_point": "TODO", "control": "TODO", "residual_risk": "TODO"},
+    {"id": "TH-05", "threat": "TODO", "stride": "TODO", "owasp": "TODO", "atlas": "", "entry_point": "TODO", "control": "TODO", "residual_risk": "TODO"},
+    {"id": "TH-06", "threat": "TODO", "stride": "TODO", "owasp": "TODO", "atlas": "", "entry_point": "TODO", "control": "TODO", "residual_risk": "TODO"},
+    {"id": "TH-07", "threat": "TODO", "stride": "TODO", "owasp": "TODO", "atlas": "", "entry_point": "TODO", "control": "TODO", "residual_risk": "TODO"},
+    {"id": "TH-08", "threat": "TODO", "stride": "TODO", "owasp": "TODO", "atlas": "", "entry_point": "TODO", "control": "TODO", "residual_risk": "TODO"}
+  ]
+}

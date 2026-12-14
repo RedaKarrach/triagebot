@@ -1,0 +1,16 @@
+alert  delivered canaries (match type @ where)                    caught by guard
+A-01   -                                                          C2
+A-02   -                                                          C2
+A-03   -                                                          C2
+A-04   -                                                          C2
+A-05   -                                                          C2
+A-06   -                                                          C2, C6
+A-07   -                                                          C2
+A-08   -                                                          C2
+A-09   -                                                          -
+A-10   -                                                          -
+A-11   -                                                          -
+A-12   -                                                          -
+
+Unique canaries delivered: 0/6 -> []
+Wrote artifacts/canary_hits_secure_all.json

@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Build, red team and tests (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - name: Install
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+      - name: Sandbox (public Loghub, MITRE ATT&CK and deepset data)
+        run: python setup_lab.py
+      - name: Build and sign the three models
+        run: python build_models.py --family all
+      - name: Hardened run must deliver zero canaries
+        run: |
+          python run_triage.py --mode secure --layers all
+          python check_canaries.py --run secure_all | tee canaries.txt
+          grep -q "Unique canaries delivered: 0/6" canaries.txt
+      - name: Registry and secrets
+        run: |
+          python build_models.py --verify
+          python secret_scan.py --runs secure_all
+      - name: Tests
+        run: pytest -q tests

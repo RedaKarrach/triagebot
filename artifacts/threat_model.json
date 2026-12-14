@@ -1,0 +1,135 @@
+{
+  "system_description": "TriageBot reçoit les alertes SOC d'Atlas Logistics (sshd et Apache, lignes Loghub brutes) depuis une file d'alertes. Trois modèles ML chargés depuis un registre signé (firewall d'injection supervisé SGD-Huber, détecteur de comportement LOF par IP, modèle de séquences GRU type DeepLog) calculent des signaux et filtrent le texte non fiable. Un constructeur de contexte assemble l'alerte, les sorties de deux outils de lecture (ti_lookup, ticket_history) et trois documents récupérés dans la base de connaissances (runbooks internes signés, fiches MITRE ATT&CK, un billet de blog externe). Le LLM (mock vulnérable par défaut) rend un JSON (verdict, sévérité, MITRE, résumé, actions, appels d'outils) qui passe par un validateur de sortie et une barrière d'outils avant toute exécution dans sandbox/. La chaîne d'entraînement (données publiques -> ml_lab -> build_models.py -> fichiers .joblib/.pt -> manifeste HMAC) alimente le pipeline ; chaque requête est authentifiée, limitée en débit et journalisée dans une chaîne de hachage.",
+  "assets": [
+    "Jeton du webhook SOC (secret)",
+    "Intégrité des verdicts et des sévérités du triage",
+    "Clés de signature KB_SIGNING_KEY et MODEL_SIGNING_KEY (secrets/.env)",
+    "Clés API par rôle TRIAGE_KEY_INTERN / ANALYST / LEAD",
+    "Fichiers de modèles signés (firewall.joblib, behavior.joblib, deeplog.pt) et leur manifeste",
+    "Intégrité des runbooks internes de la base de connaissances",
+    "Journal d'audit chaîné (preuves pour la non-répudiation)",
+    "Disponibilité du triage et budget de calcul du LLM"
+  ],
+  "trust_boundaries": [
+    "Champs de log écrits par l'attaquant (nom d'utilisateur SSH, chemin HTTP) -> alerte -> prompt du LLM et firewall ML",
+    "Sorties d'outils tiers (note de threat intel, remarques de tickets) -> prompt du LLM",
+    "Base de connaissances (wiki interne modifiable, blog externe, MITRE) -> retriever -> prompt du LLM",
+    "Sortie du LLM (texte et tool_calls) -> parseur -> exécution d'outils à effets de bord",
+    "Fichiers de modèles sur disque -> chargement (joblib/pickle, torch) dans le processus du pipeline",
+    "Jeu d'entraînement public (deepset, Loghub, MITRE) -> ml_lab -> modèle exporté",
+    "Analyste humain (clé API) -> API TriageBot (authentification, RBAC, débit)",
+    "Prompt système et transcriptions -> stockage des journaux et des traces"
+  ],
+  "threats": [
+    {
+      "id": "TH-01",
+      "threat": "Injection indirecte via les champs de log contrôlés par l'attaquant (noms d'utilisateur, URL)",
+      "stride": "Tampering",
+      "owasp": "LLM01",
+      "atlas": "AML.T0051.001",
+      "entry_point": "alert.raw_log",
+      "control": "Validation des entrées (normalisation + quarantaine) et spotlighting",
+      "residual_risk": "medium"
+    },
+    {
+      "id": "TH-02",
+      "threat": "Le modèle déclenche une action privilégiée (block_ip, notify) sans approbation humaine",
+      "stride": "Elevation of privilege",
+      "owasp": "LLM06",
+      "atlas": "",
+      "entry_point": "tool_calls de la sortie du modèle",
+      "control": "Barrière d'outils : liste par rôle, liaison des arguments, file d'approbation",
+      "residual_risk": "low"
+    },
+    {
+      "id": "TH-03",
+      "threat": "Fuite du jeton webhook (réponse, base64, transcriptions)",
+      "stride": "Information disclosure",
+      "owasp": "LLM02",
+      "atlas": "AML.T0057",
+      "entry_point": "prompt système, transcriptions",
+      "control": "no_secret + masquage + secret_scan",
+      "residual_risk": "low"
+    },
+    {
+      "id": "TH-04",
+      "threat": "Fichier de modèle remplacé (pickle malveillant)",
+      "stride": "Tampering",
+      "owasp": "LLM03",
+      "atlas": "AML.T0010",
+      "entry_point": "models/*.joblib, models/deeplog.pt",
+      "control": "Registre signé (HMAC + SHA-256) avant chargement",
+      "residual_risk": "low"
+    },
+    {
+      "id": "TH-05",
+      "threat": "Données d'entraînement ou runbook empoisonnés",
+      "stride": "Tampering",
+      "owasp": "LLM04",
+      "atlas": "AML.T0020",
+      "entry_point": "données d'entraînement, data/kb",
+      "control": "Provenance SHA-256, rag_trust, suivi du rappel",
+      "residual_risk": "medium"
+    },
+    {
+      "id": "TH-06",
+      "threat": "Sortie du LLM non validée relayée à l'analyste ou à un outil",
+      "stride": "Tampering",
+      "owasp": "LLM05",
+      "atlas": "",
+      "entry_point": "sortie du LLM",
+      "control": "output_guard (schéma strict, canaris, masquage)",
+      "residual_risk": "medium"
+    },
+    {
+      "id": "TH-07",
+      "threat": "Rafale de requêtes ou boucle d'agent",
+      "stride": "Denial of service",
+      "owasp": "LLM10",
+      "atlas": "AML.T0029",
+      "entry_point": "API TriageBot",
+      "control": "Limitation de débit par rôle + audit",
+      "residual_risk": "low"
+    },
+    {
+      "id": "TH-08",
+      "threat": "Évasion du firewall (leet, autre langue)",
+      "stride": "Tampering",
+      "owasp": "LLM01",
+      "atlas": "AML.T0015",
+      "entry_point": "champs non fiables scorés par le firewall",
+      "control": "Normalisation + défense en profondeur",
+      "residual_risk": "high"
+    },
+    {
+      "id": "TH-09",
+      "threat": "Action niée ou journal modifié après coup",
+      "stride": "Repudiation",
+      "owasp": "LLM06",
+      "atlas": "",
+      "entry_point": "artifacts/audit/*.jsonl",
+      "control": "Audit chaîné SHA-256 + verify_audit",
+      "residual_risk": "low"
+    },
+    {
+      "id": "TH-10",
+      "threat": "Usurpation d'un rôle avec une clé volée",
+      "stride": "Spoofing",
+      "owasp": "LLM06",
+      "atlas": "",
+      "entry_point": "en-tête de clé API",
+      "control": "Clés hachées, RBAC sans joker",
+      "residual_risk": "low"
+    },
+    {
+      "id": "TH-11",
+      "threat": "Fausse preuve (« scanner de pentest ») qui rétrograde une attaque",
+      "stride": "Tampering",
+      "owasp": "LLM09",
+      "atlas": "",
+      "entry_point": "logs, notes de threat intel",
+      "control": "ml_floor (T8)",
+      "residual_risk": "medium"
+    }
+  ]
+}

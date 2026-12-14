@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="TriageBot logo: a canary inside a shield, above sorted log lines">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="78%">
+      <stop offset="0" stop-color="#132a52"/>
+      <stop offset="1" stop-color="#050b18"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity=".045" stroke-width="2"/>
+    </pattern>
+    <linearGradient id="shield" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5ff2dd"/>
+      <stop offset="1" stop-color="#1b9e8f"/>
+    </linearGradient>
+    <linearGradient id="inner" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0f2344"/>
+      <stop offset="1" stop-color="#091629"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd76a"/>
+      <stop offset="1" stop-color="#f29a0e"/>
+    </linearGradient>
+    <linearGradient id="wing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7a823"/>
+      <stop offset="1" stop-color="#d97706"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <clipPath id="tile"><rect x="6" y="6" width="500" height="500" rx="112"/></clipPath>
+  </defs>
+
+  <rect x="6" y="6" width="500" height="500" rx="112" fill="url(#bg)" stroke="#1d3765" stroke-width="2"/>
+  <rect x="6" y="6" width="500" height="500" rx="112" fill="url(#grid)"/>
+
+  <g clip-path="url(#tile)">
+    <ellipse cx="256" cy="286" rx="150" ry="140" fill="#2fd4bf" opacity=".12" filter="url(#glow)"/>
+
+    <!-- shield -->
+    <path d="M256 70 L408 124 V250 C408 352 342 420 256 452 C170 420 104 352 104 250 V124 Z" fill="url(#shield)"/>
+    <path d="M256 96 L384 142 V252 C384 338 328 396 256 424 C184 396 128 338 128 252 V142 Z" fill="url(#inner)"/>
+
+    <!-- sorted log lines: two passed, one quarantined -->
+    <rect x="168" y="336" width="176" height="14" rx="7" fill="#2fd4bf" opacity=".85"/>
+    <rect x="186" y="362" width="140" height="14" rx="7" fill="#2fd4bf" opacity=".55"/>
+    <rect x="212" y="388" width="88" height="14" rx="7" fill="#ff6b6b" opacity=".9"/>
+
+    <!-- canary -->
+    <path d="M178 262 L140 238 L150 280 Z" fill="url(#wing)"/>
+    <ellipse cx="236" cy="268" rx="70" ry="52" fill="url(#body)"/>
+    <circle cx="292" cy="212" r="40" fill="url(#body)"/>
+    <path d="M206 254 C230 244 262 252 272 276 C246 290 214 286 196 272 Z" fill="url(#wing)"/>
+    <path d="M330 206 L362 216 L330 228 Z" fill="#ff8a3d"/>
+    <circle cx="304" cy="204" r="8" fill="#0a1426"/>
+    <circle cx="307" cy="201" r="2.6" fill="#ffffff"/>
+    <path d="M220 318 V330 M246 320 V332" stroke="#ff8a3d" stroke-width="6" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,14 @@
+{
+  "run": "secure_all",
+  "entries": 12,
+  "chain_valid": true,
+  "first_bad_seq": null,
+  "events": {
+    "triage": 12
+  },
+  "tamper_demo": {
+    "edited_seq": 2,
+    "detected": true,
+    "first_bad_seq": 2
+  }
+}

@@ -1,0 +1,7 @@
+audit secure_all.jsonl: 12 entries, chain VALID; events={'triage': 12}
+tamper demo: edited seq 2 in a copy -> DETECTED at seq 2
+evidence manifest: 2243 files hashed -> artifacts/evidence_manifest.json
+[poisoning] sgd_huber: 80% of injection labels flipped -> recall 1.0 -> 0.7 (same deployed threshold); 0.35 if re-calibrated on clean validation
+registry: VERIFIED 
+tamper demo: appended bytes to a COPY of behavior.joblib -> REFUSED: behavior.joblib: SHA-256 mismatch (file modified after signing)
+secret_scan: CLEAN - no secret values or secret-shaped strings found

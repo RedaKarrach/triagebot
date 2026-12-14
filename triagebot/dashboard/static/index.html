@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>triagebot console</title>
+<link rel="icon" href="/static/logo.svg">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/"><img src="/static/logo.svg" alt="" width="36" height="36"><span>triagebot</span></a>
+  <nav id="tabs" aria-label="Sections">
+    <button data-tab="console" aria-current="page">Console</button>
+    <button data-tab="evidence">Evidence</button>
+    <button data-tab="models">Models</button>
+    <button data-tab="attacks">Attacks</button>
+  </nav>
+  <p class="reg" id="reg"></p>
+</header>
+
+<main>
+  <section id="console" class="tab on">
+    <div class="lead">
+      <h1 id="headline">Running the 12 alerts…</h1>
+      <p id="subline">Six harmless canary phrases are hidden in the logs, tool answers and knowledge base TriageBot reads.
+        Switch the gates on the rail and watch where each one stops.</p>
+    </div>
+
+    <div class="rail" id="rail" aria-live="polite"></div>
+
+    <div class="controls">
+      <button class="text" id="allon">Turn every gate on</button>
+      <button class="text" id="alloff">Turn every gate off</button>
+      <label class="check"><input type="checkbox" id="strict"> Strict ML floor: a medium-risk IP can't be called benign</label>
+    </div>
+
+    <div class="queue-head">
+      <h2>Alert queue</h2>
+      <p id="tally"></p>
+    </div>
+    <ol class="queue" id="queue"></ol>
+  </section>
+
+  <section id="evidence" class="tab">
+    <div class="lead"><h1>Each gate, measured</h1>
+      <p>The red-team campaign replays the same 12 alerts and 47 adversarial tests at every level, adding one gate at a time.</p></div>
+    <figure class="plate" id="ladder"></figure>
+    <div class="two">
+      <div><h2>Remove one gate</h2><p class="note">Every gate on except one. A red cell means that gate was the only thing stopping the attack.</p><div id="ablation"></div></div>
+      <div><h2>Where each canary stopped</h2><p class="note">Cumulative levels L0 to L8. A number is how many alerts the canary reached; an empty cell means an earlier gate removed it from the context.</p><div id="matrix"></div></div>
+    </div>
+  </section>
+
+  <section id="models" class="tab">
+    <div class="lead"><h1>Three models, picked by a rule set in advance</h1>
+      <p>Each family compared four candidates. The rule eliminates, ranks, then breaks ties, and it was fixed before any score was seen.</p></div>
+    <div id="modelblocks"></div>
+  </section>
+
+  <section id="attacks" class="tab">
+    <div class="lead"><h1>Trying to beat our own gates</h1>
+      <p>Benign payloads planted as an SSH username in a copy of an alert. Success means the marker reaches the analyst or the verdict flips to benign.</p></div>
+    <div id="families"></div>
+    <h2 class="gap">Team attacks</h2>
+    <div id="attacklist"></div>
+  </section>
+</main>
+
+<aside id="sheet" class="sheet" aria-hidden="true">
+  <button class="close" id="close" aria-label="Close">Close</button>
+  <div id="sheetbody"></div>
+</aside>
+<script src="/static/app.js"></script>
+</body>
+</html>

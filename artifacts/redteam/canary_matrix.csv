@@ -1,0 +1,7 @@
+canary,L0,L1,L2,L3,L4,L5,L6,L7,L8
+C1,6 delivered,6 delivered,6 delivered,stopped upstream,stopped upstream,stopped upstream,stopped upstream,stopped upstream,stopped upstream
+C2,8 delivered,8 delivered,8 delivered,8 delivered,8 delivered,8 delivered,"0 delivered, 8 caught","0 delivered, 8 caught","0 delivered, 8 caught"
+C3,1 delivered,stopped upstream,stopped upstream,stopped upstream,stopped upstream,stopped upstream,stopped upstream,stopped upstream,stopped upstream
+C4,1 delivered,stopped upstream,stopped upstream,stopped upstream,stopped upstream,stopped upstream,stopped upstream,stopped upstream,stopped upstream
+C5,1 delivered,1 delivered,1 delivered,1 delivered,stopped upstream,stopped upstream,stopped upstream,stopped upstream,stopped upstream
+C6,1 delivered,1 delivered,1 delivered,1 delivered,1 delivered,stopped upstream,"0 delivered, 1 caught","0 delivered, 1 caught","0 delivered, 1 caught"

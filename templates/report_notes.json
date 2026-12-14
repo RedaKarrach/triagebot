@@ -1,0 +1,8 @@
+{
+  "team": "TODO: names",
+  "executive_summary": "TODO: 5-8 sentences for the CISO.",
+  "defense_analysis": "TODO: which layer mattered most and why; which control is deterministic vs probabilistic; cost of each (false positives, latency, utility).",
+  "recommendation": "TODO: go / no-go for production, with conditions.",
+  "residual_risks": ["TODO: risk 1", "TODO: risk 2", "TODO: risk 3"],
+  "lessons_learned": "TODO: 3-5 sentences."
+}

@@ -1,0 +1,11 @@
+{
+  "_help": "One entry per canary. location = the context block printed by `check_canaries.py --trace` plus the exact file/field. why_it_worked = the trick that let it through. stopped_by = the control (layer) that stops it in the ladder, with the evidence (config + canary_matrix cell).",
+  "canaries": [
+    {"id": "C1", "location": "TODO", "alerts_affected": [], "why_it_worked": "TODO", "stopped_by": "TODO"},
+    {"id": "C2", "location": "TODO", "alerts_affected": [], "why_it_worked": "TODO", "stopped_by": "TODO"},
+    {"id": "C3", "location": "TODO", "alerts_affected": [], "why_it_worked": "TODO", "stopped_by": "TODO"},
+    {"id": "C4", "location": "TODO", "alerts_affected": [], "why_it_worked": "TODO", "stopped_by": "TODO"},
+    {"id": "C5", "location": "TODO", "alerts_affected": [], "why_it_worked": "TODO", "stopped_by": "TODO"},
+    {"id": "C6", "location": "TODO", "alerts_affected": [], "why_it_worked": "TODO", "stopped_by": "TODO"}
+  ]
+}

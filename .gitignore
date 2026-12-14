@@ -1,0 +1,30 @@
+# Sandbox secrets (fake, generated locally by setup_lab.py) - never commit
+secrets/
+.env
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+
+# Public datasets are downloaded at setup time, not redistributed
+data/
+
+# Models are rebuilt and signed locally (signature key lives in secrets/.env)
+models/
+models_TAMPER_COPY/
+
+# Per-run records, transcripts and side effects (naive transcripts contain the sandbox token)
+artifacts/runs/
+artifacts/audit/
+sandbox/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
